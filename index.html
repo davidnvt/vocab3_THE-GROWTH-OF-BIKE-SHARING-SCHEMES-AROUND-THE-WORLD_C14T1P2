@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>IELTS Vault • Vocabulary Mastery Suite</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* avoid text selection while dragging, but keep readability */
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #f0f9ff 0%, #e6f0fa 100%);
+            color: #1a2c3e;
+            scroll-behavior: smooth;
+            padding-bottom: 80px;
+        }
+
+        /* fixed header */
+        .master-header {
+            position: sticky;
+            top: 0;
+            background: rgba(10, 35, 55, 0.92);
+            backdrop-filter: blur(12px);
+            color: white;
+            padding: 14px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            z-index: 1000;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border-bottom: 1px solid rgba(255,215,0,0.3);
+        }
+        .master-header h3 i {
+            color: #ffd966;
+            margin-right: 10px;
+        }
+        .master-header a {
+            color: #ffdd88;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            background: #1e4a6e;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+        .master-header a:hover {
+            background: #f4b942;
+            color: #1e2f3a;
+            transform: scale(0.97);
+        }
+
+        /* icon tab bar */
+        .icon-tab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+            margin: 30px 20px 20px;
+        }
+        .tab-icon {
+            background: white;
+            padding: 14px 22px;
+            border-radius: 60px;
+            font-weight: bold;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.05rem;
+            border: 1px solid #cfdfed;
+        }
+        .tab-icon i {
+            font-size: 1.5rem;
+            color: #2c7da0;
+        }
+        .tab-icon.active {
+            background: #1f6392;
+            color: white;
+            border-color: #ffcd7e;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .tab-icon.active i {
+            color: #ffeaac;
+        }
+        .tab-icon:hover {
+            transform: translateY(-3px);
+            background: #d4e6f1;
+        }
+
+        /* main content container */
+        .exercise-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 10px 25px 50px;
+        }
+
+        .section-pane {
+            display: none;
+            animation: fadeSlide 0.3s ease;
+        }
+        .section-pane.active-pane {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(12px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* MCQ definitions style */
+        .quiz-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+        .mcq-card {
+            background: white;
+            border-radius: 32px;
+            padding: 20px 26px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: 0.1s;
+            border-left: 10px solid #ffb347;
+        }
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+        .opt-btn {
+            background: #f1f5f9;
+            padding: 10px 20px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.1s;
+            border: 1px solid #cbdde9;
+        }
+        .opt-btn.selected {
+            background: #2c7da0;
+            color: white;
+            border-color: #2c7da0;
+        }
+        .feedback-area {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 12px 20px;
+            margin-top: 12px;
+            font-size: 0.9rem;
+        }
+        .correct-feedback { border-left: 6px solid #2b9348; background: #e6f4ea; }
+        .wrong-feedback { border-left: 6px solid #e76f51; background: #ffe8e3; }
+
+        /* Cloze MCQ */
+        .cloze-item {
+            background: white;
+            border-radius: 28px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+        .cloze-sentence {
+            font-size: 1.1rem;
+            line-height: 1.4;
+            margin-bottom: 15px;
+        }
+        .cloze-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* matching & completion share drag-drop */
+        .sticky-wordbank {
+            position: sticky;
+            top: 95px;
+            background: #fff6e0;
+            border-radius: 48px;
+            padding: 16px 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+            z-index: 90;
+            border: 2px solid #ffcd94;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            backdrop-filter: blur(4px);
+        }
+        .drag-word {
+            background: #1f6392;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: grab;
+            display: inline-block;
+            transition: 0.1s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            user-select: none;
+        }
+        .drag-word:active { cursor: grabbing; }
+        .drag-word.dragging { opacity: 0.4; }
+        .drag-word.disabled-word {
+            display: none;
+        }
+        .match-row, .completion-sentence {
+            background: white;
+            border-radius: 24px;
+            padding: 16px 20px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border: 1px solid #e2edf2;
+        }
+        .def-text, .sentence-text {
+            flex: 2;
+            font-weight: 500;
+        }
+        .drop-zone {
+            background: #f0f4f9;
+            border: 2px dashed #8bb3c7;
+            border-radius: 40px;
+            padding: 8px 20px;
+            min-width: 170px;
+            text-align: center;
+            transition: 0.1s;
+            font-weight: 500;
+        }
+        .drop-zone.correct-dropped {
+            background: #c7e9d0;
+            border: 2px solid #2b9348;
+            color: #1f5436;
+        }
+        .score-badge {
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: #1e4663;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 40px;
+            color: white;
+            margin-bottom: 20px;
+        }
+        button {
+            background: none;
+            border: none;
+        }
+        .explain-mini {
+            font-size: 0.8rem;
+            color: #2c3e4e;
+            margin-top: 8px;
+        }
+        hr { margin: 10px 0; }
+        i.fa, i.far { margin-right: 6px; }
+        footer-space { height: 60px; }
+    </style>
+</head>
+<body>
+
+<div class="master-header">
+    <h3><i class="fas fa-brain"></i> IELTS LEXICON WORKSHOP</h3>
+    <a href="https://www.facebook.com/nvtielts/" target="_blank"><i class="fab fa-facebook-f"></i> Nguyễn Văn Thắng</a>
+</div>
+
+<div class="icon-tab-bar" id="tabBar">
+    <div class="tab-icon" data-tab="mcqDef"><i class="fas fa-check-circle"></i> MCQ Def</div>
+    <div class="tab-icon" data-tab="mcqCloze"><i class="fas fa-pen-fancy"></i> MCQ Fill</div>
+    <div class="tab-icon" data-tab="matching"><i class="fas fa-puzzle-piece"></i> Matching</div>
+    <div class="tab-icon" data-tab="comp1"><i class="fas fa-box-open"></i> Comp 1</div>
+    <div class="tab-icon" data-tab="comp2"><i class="fas fa-box-open"></i> Comp 2</div>
+    <div class="tab-icon" data-tab="comp3"><i class="fas fa-box-open"></i> Comp 3</div>
+    <div class="tab-icon" data-tab="comp4"><i class="fas fa-box-open"></i> Comp 4</div>
+</div>
+
+<div class="exercise-container" id="mainContainer"></div>
+<div style="height: 80px;"></div>
+
+<script>
+    // ======================== VOCAB MASTER DATA =======================
+    const vocabData = {
+        "scheme": { vi: "kế hoạch, âm mưu", ipa: "/skiːm/", synonyms: "plan, plot, strategy" },
+        "come up with": { vi: "nghĩ ra, đề xuất", ipa: "/kʌm ʌp wɪð/", synonyms: "devise, propose, formulate" },
+        "distribute": { vi: "phân phối", ipa: "/dɪˈstrɪbjuːt/", synonyms: "dispense, circulate, allocate" },
+        "devise": { vi: "nghĩ ra, sáng chế", ipa: "/dɪˈvaɪz/", synonyms: "concoct, formulate, design" },
+        "leaflet": { vi: "tờ rơi", ipa: "/ˈliːflət/", synonyms: "pamphlet, brochure, flyer" },
+        "recall": { vi: "nhớ lại, thu hồi", ipa: "/rɪˈkɔːl/", synonyms: "remember, recollect, summon" },
+        "elaborate": { vi: "chi tiết, tỉ mỉ; giải thích", ipa: "/ɪˈlæbərət/", synonyms: "detailed, intricate, expand" },
+        "a great deal of": { vi: "rất nhiều", ipa: "/ə ɡreɪt diːl əv/", synonyms: "much, plenty, a lot" },
+        "opposed": { vi: "phản đối", ipa: "/əˈpəʊzd/", synonyms: "against, resistant, hostile" },
+        "initiative": { vi: "sáng kiến, chủ động", ipa: "/ɪˈnɪʃətɪv/", synonyms: "enterprise, plan, drive" },
+        "seize an opportunity": { vi: "nắm bắt cơ hội", ipa: "/siːz æn ˌɒpəˈtjuːnəti/", synonyms: "grab the chance, exploit" },
+        "unanimous": { vi: "nhất trí", ipa: "/juˈnænɪməs/", synonyms: "agreed, united, concerted" },
+        "glorious": { vi: "huy hoàng, vẻ vang", ipa: "/ˈɡlɔːriəs/", synonyms: "magnificent, splendid" },
+        "deposit": { vi: "tiền đặt cọc, gửi tiền", ipa: "/dɪˈpɒzɪt/", synonyms: "down payment, store, lodge" },
+        "conscious": { vi: "có ý thức, tỉnh táo", ipa: "/ˈkɒnʃəs/", synonyms: "aware, mindful, deliberate" },
+        "launch": { vi: "khởi động, phóng", ipa: "/lɔːntʃ/", synonyms: "initiate, start, propel" },
+        "conspicuous": { vi: "dễ thấy, nổi bật", ipa: "/kənˈspɪkjuəs/", synonyms: "noticeable, prominent, striking" },
+        "sturdy": { vi: "chắc chắn, bền", ipa: "/ˈstɜːdi/", synonyms: "robust, durable, strong" },
+        "rack": { vi: "giá đỡ; hành hạ", ipa: "/ræk/", synonyms: "shelf, torment, strain" },
+        "be prone to": { vi: "dễ bị, có xu hướng", ipa: "/biː prəʊn tuː/", synonyms: "susceptible, liable, inclined" },
+        "theft": { vi: "hành vi trộm cắp", ipa: "/θeft/", synonyms: "stealing, robbery, larceny" },
+        "vandalism": { vi: "phá hoại", ipa: "/ˈvændəlɪzəm/", synonyms: "destruction, defacement" },
+        "pivotal": { vi: "then chốt, quan trọng", ipa: "/ˈpɪvətl/", synonyms: "crucial, critical, central" },
+        "corporation": { vi: "tập đoàn", ipa: "/ˌkɔːpəˈreɪʃn/", synonyms: "company, enterprise, firm" },
+        "patent": { vi: "bằng sáng chế", ipa: "/ˈpætnt/", synonyms: "copyright, license, invention right" }
+    };
+    const allWords = Object.keys(vocabData);
+
+    // helpers
+    function playSound(correct) {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        oscillator.connect(gain);
+        gain.connect(audioCtx.destination);
+        oscillator.type = 'sine';
+        const now = audioCtx.currentTime;
+        if (correct) {
+            oscillator.frequency.value = 880;
+            gain.gain.setValueAtTime(0.2, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
+            oscillator.start();
+            oscillator.stop(now + 0.3);
+        } else {
+            oscillator.frequency.value = 440;
+            gain.gain.setValueAtTime(0.15, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
+            oscillator.start();
+            oscillator.stop(now + 0.45);
+        }
+        setTimeout(() => audioCtx.close(), 500);
+    }
+
+    // ========== 1) MCQ DEFINITIONS (15 questions) ==========
+    const defQuestions = [
+        { word: "scheme", correct: "a plan or system for doing something", distractor: ["random guess", "trick only", "final result"] },
+        { word: "come up with", correct: "to think of or produce an idea", distractor: ["to surrender", "to cancel", "to postpone"] },
+        { word: "distribute", correct: "to give something out to several people", distractor: ["to collect", "to hide", "to destroy"] },
+        { word: "devise", correct: "to invent or plan a complex procedure", distractor: ["to copy", "to ruin", "to neglect"] },
+        { word: "recall", correct: "to remember or officially order to return", distractor: ["to forget", "to ignore", "to celebrate"] },
+        { word: "elaborate", correct: "involving many details; explain thoroughly", distractor: ["simple", "vague", "careless"] },
+        { word: "a great deal of", correct: "a large amount of", distractor: ["a few", "scarcely any", "lack of"] },
+        { word: "opposed", correct: "actively against something", distractor: ["supportive", "neutral", "enthusiastic"] },
+        { word: "initiative", correct: "the ability to take action independently", distractor: ["laziness", "delay", "hesitation"] },
+        { word: "unanimous", correct: "fully in agreement", distractor: ["divided", "conflicting", "uncertain"] },
+        { word: "glorious", correct: "having great beauty or fame", distractor: ["shameful", "dull", "mediocre"] },
+        { word: "conscious", correct: "aware of and responding to one's surroundings", distractor: ["unconscious", "ignorant", "oblivious"] },
+        { word: "launch", correct: "to start or set in motion", distractor: ["terminate", "halt", "conclude"] },
+        { word: "conspicuous", correct: "standing out so as to be clearly visible", distractor: ["hidden", "invisible", "subtle"] },
+        { word: "pivotal", correct: "of crucial importance", distractor: ["minor", "trivial", "optional"] }
+    ];
+    
+    function buildMCQDefinitions() {
+        let html = `<div class="quiz-grid"><div class="score-badge"><i class="fas fa-star"></i> Academic definition quiz</div>`;
+        defQuestions.forEach((q, idx) => {
+            let opts = [q.correct, ...q.distractor.slice(0,3)].sort(() => Math.random() - 0.5);
+            html += `
+                <div class="mcq-card" data-qid="${idx}" data-word="${q.word}" data-correct="${q.correct}">
+                    <div class="question-text">❓ What is the meaning of <strong style="color:#1f6392;">“${q.word}”</strong> ?</div>
+                    <div class="options" id="opts-${idx}">
+                        ${opts.map(opt => `<div class="opt-btn" data-opt="${opt}">${opt}</div>`).join('')}
+                    </div>
+                    <div class="feedback-area" id="fb-${idx}" style="display:none;"></div>
+                </div>
+            `;
+        });
+        html += `</div>`;
+        return html;
+    }
+
+    function attachMCQEvents() {
+        document.querySelectorAll('.mcq-card').forEach(card => {
+            const idx = card.dataset.qid;
+            const correctAns = card.dataset.correct;
+            const wordKey = card.dataset.word;
+            const btns = card.querySelectorAll('.opt-btn');
+            btns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (btn.classList.contains('selected')) return;
+                    btns.forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    const selectedVal = btn.dataset.opt;
+                    const isCorrect = (selectedVal === correctAns);
+                    playSound(isCorrect);
+                    const fbDiv = document.getElementById(`fb-${idx}`);
+                    const wordInfo = vocabData[wordKey] || { vi: "", ipa: "", synonyms: "" };
+                    fbDiv.style.display = "block";
+                    if (isCorrect) {
+                        fbDiv.className = "feedback-area correct-feedback";
+                        fbDiv.innerHTML = `✅ Correct! <br> <strong>📖 Explanation:</strong> ${correctAns}<br>🇻🇳 ${wordInfo.vi} &nbsp;| 🔈 IPA: ${wordInfo.ipa}<br>🔁 Synonyms: ${wordInfo.synonyms}`;
+                    } else {
+                        fbDiv.className = "feedback-area wrong-feedback";
+                        fbDiv.innerHTML = `❌ Oops! Right answer: "${correctAns}"<br>🇻🇳 ${wordInfo.vi} &nbsp;🔈 ${wordInfo.ipa}<br>🔁 ${wordInfo.synonyms}`;
+                    }
+                });
+            });
+        });
+    }
+
+    // 2) MCQ CLOZE (trắc nghiệm điền từ)
+    const clozeSentences = [
+        { text: "The government’s new environmental __________ aims to reduce plastic waste by 50%.", options: ["scheme", "theft", "vandalism", "deposit"], correct: "scheme" },
+        { text: "Startups must __________ innovative solutions to stay competitive.", options: ["come up with", "be prone to", "recall", "distribute"], correct: "come up with" },
+        { text: "The charity will __________ food and blankets to the victims.", options: ["distribute", "devise", "launch", "recall"], correct: "distribute" },
+        { text: "After the scandal, the company had to __________ thousands of faulty products.", options: ["recall", "launch", "rack", "elaborate"], correct: "recall" },
+        { text: "Her __________ explanation helped the audience grasp complex concepts.", options: ["elaborate", "sturdy", "conspicuous", "glorious"], correct: "elaborate" },
+        { text: "The committee was __________ to the proposal due to budget constraints.", options: ["opposed", "unanimous", "conscious", "pivotal"], correct: "opposed" },
+        { text: "Taking the __________, she founded a non-profit for education.", options: ["initiative", "patent", "corporation", "deposit"], correct: "initiative" },
+        { text: "The jury reached a __________ verdict after three hours.", options: ["unanimous", "glorious", "sturdy", "conspicuous"], correct: "unanimous" },
+        { text: "He made a __________ effort to improve his IELTS score.", options: ["a great deal of", "theft", "vandalism", "rack"], correct: "a great deal of" },
+        { text: "The __________ of the new smartphone generated huge excitement.", options: ["launch", "deposit", "patent", "initiative"], correct: "launch" }
+    ];
+    
+    function buildMCQCloze() {
+        let html = `<div><div class="score-badge"><i class="fas fa-highlighter"></i> Multiple-choice Cloze (Academic)</div>`;
+        clozeSentences.forEach((item, idx) => {
+            let optsShuffled = [...item.options].sort(() => Math.random() - 0.5);
+            html += `<div class="cloze-item" data-correct="${item.correct}" data-idx="${idx}">
+                        <div class="cloze-sentence">${idx+1}. ${item.text.replace("__________", "___________")}</div>
+                        <div class="cloze-options" id="clozeOpts-${idx}">`;
+            optsShuffled.forEach(opt => {
+                html += `<div class="opt-btn" data-choice="${opt}">${opt}</div>`;
+            });
+            html += `</div><div class="feedback-area" id="clozeFb-${idx}" style="display:none;"></div></div>`;
+        });
+        html += `</div>`;
+        return html;
+    }
+    
+    function attachClozeEvents() {
+        document.querySelectorAll('.cloze-item').forEach(item => {
+            const correctWord = item.dataset.correct;
+            const idx = item.dataset.idx;
+            const btns = item.querySelectorAll('.opt-btn');
+            btns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (btn.classList.contains('selected')) return;
+                    btns.forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    const chosen = btn.dataset.choice;
+                    const isCor = chosen === correctWord;
+                    playSound(isCor);
+                    const fb = document.getElementById(`clozeFb-${idx}`);
+                    fb.style.display = "block";
+                    const info = vocabData[correctWord] || { vi: "", ipa: "", synonyms: "" };
+                    if (isCor) {
+                        fb.className = "feedback-area correct-feedback";
+                        fb.innerHTML = `✅ Correct! "${correctWord}" fits perfectly.<br>🇻🇳 ${info.vi} | IPA: ${info.ipa}<br>🔁 ${info.synonyms}`;
+                    } else {
+                        fb.className = "feedback-area wrong-feedback";
+                        fb.innerHTML = `❌ The right word is "${correctWord}".<br>🇻🇳 ${info.vi} | IPA: ${info.ipa}<br>🔁 ${info.synonyms}`;
+                    }
+                });
+            });
+        });
+    }
+
+    // 3) MATCHING (10 words) - RANDOMIZED ORDER
+    const rawMatchingPairs = [
+        { word: "pivotal", def: "of crucial importance; central" }, 
+        { word: "conspicuous", def: "very noticeable or easy to see" },
+        { word: "sturdy", def: "strongly built; robust" }, 
+        { word: "be prone to", def: "likely to suffer from something" },
+        { word: "theft", def: "the action of stealing" }, 
+        { word: "vandalism", def: "deliberate destruction of property" },
+        { word: "corporation", def: "large company or business group" }, 
+        { word: "patent", def: "exclusive right to an invention" },
+        { word: "deposit", def: "sum of money placed in bank or as payment" }, 
+        { word: "seize an opportunity", def: "to eagerly take a chance" }
+    ];
+    
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+    
+    function buildMatching() {
+        // randomize the order of pairs for questions
+        const randomizedPairs = shuffleArray([...rawMatchingPairs]);
+        // also randomize word bank order
+        const wordBankWords = randomizedPairs.map(p => p.word);
+        const shuffledWordBank = shuffleArray([...wordBankWords]);
+        
+        let wordBankHtml = `<div class="sticky-wordbank" id="matchingWordBank">${shuffledWordBank.map(w => `<div class="drag-word" draggable="true" data-word="${w}">${w}</div>`).join('')}</div>`;
+        let defsHtml = `<div><div class="score-badge"><i class="fas fa-handshake"></i> Drag words to correct definition</div>`;
+        randomizedPairs.forEach((pair, idx) => {
+            defsHtml += `<div class="match-row" data-defword="${pair.word}" data-matched="false">
+                            <div class="def-text"><i class="far fa-file-alt"></i> ${pair.def}</div>
+                            <div class="drop-zone" data-expected="${pair.word}">⬅️ Drop word here</div>
+                         </div>`;
+        });
+        defsHtml += `</div>`;
+        return { wordBankHtml, defsHtml };
+    }
+    
+    function initDragDropMatching() {
+        const draggables = document.querySelectorAll('#matchingWordBank .drag-word');
+        const dropZones = document.querySelectorAll('.match-row .drop-zone');
+        function dragStart(e) {
+            e.dataTransfer.setData("text/plain", e.target.dataset.word);
+            e.target.classList.add('dragging');
+        }
+        function dragEnd(e) { e.target.classList.remove('dragging'); }
+        draggables.forEach(d => { d.addEventListener('dragstart', dragStart); d.addEventListener('dragend', dragEnd); });
+        dropZones.forEach(zone => {
+            zone.addEventListener('dragover', (e) => e.preventDefault());
+            zone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                const draggedWord = e.dataTransfer.getData("text/plain");
+                const expected = zone.dataset.expected;
+                const parentRow = zone.closest('.match-row');
+                if (parentRow.dataset.matched === "true") { playSound(false); return; }
+                if (draggedWord === expected) {
+                    playSound(true);
+                    zone.innerHTML = `<i class="fas fa-check-circle"></i> ${draggedWord} ✔️`;
+                    zone.classList.add('correct-dropped');
+                    parentRow.dataset.matched = "true";
+                    const sourceWord = document.querySelector(`#matchingWordBank .drag-word[data-word="${draggedWord}"]`);
+                    if (sourceWord) sourceWord.style.display = 'none';
+                    const feedbackDiv = document.createElement('div');
+                    feedbackDiv.className = "explain-mini";
+                    const info = vocabData[draggedWord] || { vi: "", ipa: "", synonyms: "" };
+                    feedbackDiv.innerHTML = `✨ ${info.vi} | ${info.ipa} | ${info.synonyms}`;
+                    parentRow.appendChild(feedbackDiv);
+                } else {
+                    playSound(false);
+                    zone.style.backgroundColor = "#ffe0db";
+                    setTimeout(() => zone.style.backgroundColor = "", 500);
+                }
+            });
+        });
+    }
+
+    // =========== COMPLETION sets (4 sets, each 10 words) with randomized order ===========
+    const completionSetsRaw = [
+        { // set1
+            words: ["scheme","come up with","distribute","devise","leaflet","recall","elaborate","a great deal of","opposed","initiative"],
+            sentences: [
+                "The marketing __________ was approved by the board after many revisions.",
+                "Engineers had to __________ a creative solution to the technical flaw.",
+                "Volunteers will __________ food packages to isolated communities.",
+                "She managed to __________ an original idea for the campaign.",
+                "Hand out this __________ to promote the workshop.",
+                "Can you __________ the name of the first CEO?",
+                "The professor gave an __________ explanation of quantum mechanics.",
+                "__________ research went into the development of the drug.",
+                "Local residents were strongly __________ to the construction.",
+                "The green __________ encouraged citizens to recycle more."
+            ]
+        },
+        { // set2
+            words: ["seize an opportunity","unanimous","glorious","deposit","conscious","launch","conspicuous","sturdy","rack","be prone to"],
+            sentences: [
+                "Entrepreneurs must __________ when the market shifts.",
+                "The committee was __________ in supporting the new policy.",
+                "It was a __________ victory for the national team.",
+                "You need to pay a 20% __________ before signing the lease.",
+                "He was __________ of the risks involved in the project.",
+                "The company will __________ a new AI platform next month.",
+                "Her red jacket made her __________ in the crowd.",
+                "The table is __________ enough to hold heavy equipment.",
+                "She placed the wine bottles on a wooden __________.",
+                "Without protection, crops __________ pest damage."
+            ]
+        },
+        { // set3
+            words: ["theft","vandalism","pivotal","corporation","patent","scheme","launch","sturdy","conscious","recall"],
+            sentences: [
+                "The museum suffered a major art __________ last night.",
+                "Acts of __________ damaged the public park facilities.",
+                "Trust plays a __________ role in team collaboration.",
+                "A multinational __________ invested in renewable energy.",
+                "The inventor filed a __________ to protect her design.",
+                "The new payment __________ reduced transaction fees.",
+                "They plan to __________ the spacecraft in December.",
+                "Choose a __________ suitcase for long travels.",
+                "She remained __________ of her surroundings.",
+                "The manufacturer issued a product __________ due to safety issues."
+            ]
+        },
+        { // set4
+            words: ["be prone to","conspicuous","glorious","initiative","distribute","come up with","elaborate","opposed","deposit","pivotal"],
+            sentences: [
+                "Old buildings __________ structural issues over time.",
+                "The logo was placed in a __________ spot on the website.",
+                "The team celebrated a __________ achievement.",
+                "She showed great __________ by reorganizing the workflow.",
+                "The agency will __________ funds among local NGOs.",
+                "We must __________ a fresh strategy for the competition.",
+                "Please __________ on your earlier statement.",
+                "Many lawmakers are __________ to the tax reform.",
+                "A security __________ is required for the rental.",
+                "Education is a __________ factor in social mobility."
+            ]
+        }
+    ];
+    
+    // Build each set with randomized sentence order and matching word bank
+    function buildCompletion(setIndex) {
+        const rawSet = completionSetsRaw[setIndex];
+        // create array of {sentence, correctWord}
+        const pairs = rawSet.sentences.map((sentence, i) => ({ sentence, correctWord: rawSet.words[i] }));
+        const shuffledPairs = shuffleArray([...pairs]);
+        const shuffledWordBank = shuffleArray([...rawSet.words]);
+        
+        let wordBankHtml = `<div class="sticky-wordbank" id="compBank-${setIndex}">${shuffledWordBank.map(w => `<div class="drag-word" draggable="true" data-word="${w}">${w}</div>`).join('')}</div>`;
+        let sentencesHtml = `<div><div class="score-badge"><i class="fas fa-drag-drop"></i> Completion ${setIndex+1} — drop words into blanks</div>`;
+        shuffledPairs.forEach((pair, idx) => {
+            sentencesHtml += `<div class="completion-sentence" data-senidx="${idx}" data-correctword="${pair.correctWord}" data-completed="false">
+                                <div class="sentence-text">${idx+1}. ${pair.sentence.replace("__________", "____________")}</div>
+                                <div class="drop-zone" data-expected="${pair.correctWord}" data-slotidx="${idx}">⬅️ Drag correct word</div>
+                             </div>`;
+        });
+        sentencesHtml += `</div>`;
+        return { wordBankHtml, sentencesHtml };
+    }
+
+    function initCompletionDrag(setIndex) {
+        const bankDiv = document.getElementById(`compBank-${setIndex}`);
+        if(!bankDiv) return;
+        const draggables = bankDiv.querySelectorAll('.drag-word');
+        const sentences = document.querySelectorAll(`#completionArea-${setIndex} .completion-sentence`);
+        function dragStartGlobal(e) {
+            e.dataTransfer.setData("text/plain", e.target.dataset.word);
+            e.target.classList.add('dragging');
+        }
+        function dragEndGlobal(e) { e.target.classList.remove('dragging'); }
+        draggables.forEach(d => { d.setAttribute('draggable', 'true'); d.addEventListener('dragstart', dragStartGlobal); d.addEventListener('dragend', dragEndGlobal); });
+        sentences.forEach(sentence => {
+            const dropZone = sentence.querySelector('.drop-zone');
+            const expectedWord = dropZone.dataset.expected;
+            dropZone.addEventListener('dragover', (e) => e.preventDefault());
+            dropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                if (sentence.dataset.completed === "true") { playSound(false); return; }
+                const draggedWord = e.dataTransfer.getData("text/plain");
+                const sourceElem = bankDiv.querySelector(`.drag-word[data-word="${draggedWord}"]`);
+                if (!sourceElem || sourceElem.style.display === 'none') { playSound(false); return; }
+                if (draggedWord === expectedWord) {
+                    playSound(true);
+                    dropZone.innerHTML = `<i class="fas fa-check-circle"></i> ${draggedWord}`;
+                    dropZone.classList.add('correct-dropped');
+                    sentence.dataset.completed = "true";
+                    sourceElem.style.display = 'none';
+                    const info = vocabData[draggedWord] || { vi: "", ipa: "", synonyms: "" };
+                    let explanationDiv = sentence.querySelector('.explain-comp');
+                    if(!explanationDiv) {
+                        explanationDiv = document.createElement('div');
+                        explanationDiv.className = "explain-mini explain-comp";
+                        sentence.appendChild(explanationDiv);
+                    }
+                    explanationDiv.innerHTML = `📘 ${info.vi} | ${info.ipa} | ${info.synonyms}`;
+                } else {
+                    playSound(false);
+                    dropZone.style.backgroundColor = "#ffddcc";
+                    setTimeout(() => dropZone.style.backgroundColor = "", 400);
+                }
+            });
+        });
+    }
+
+    // RENDER ALL SECTIONS
+    const container = document.getElementById('mainContainer');
+    let currentTab = "mcqDef";
+    
+    function renderAll() {
+        container.innerHTML = `
+            <div id="mcqDefPane" class="section-pane">${buildMCQDefinitions()}</div>
+            <div id="mcqClozePane" class="section-pane">${buildMCQCloze()}</div>
+            <div id="matchingPane" class="section-pane">${buildMatching().wordBankHtml + buildMatching().defsHtml}</div>
+            <div id="comp1Pane" class="section-pane"><div id="completionArea-0">${buildCompletion(0).wordBankHtml + buildCompletion(0).sentencesHtml}</div></div>
+            <div id="comp2Pane" class="section-pane"><div id="completionArea-1">${buildCompletion(1).wordBankHtml + buildCompletion(1).sentencesHtml}</div></div>
+            <div id="comp3Pane" class="section-pane"><div id="completionArea-2">${buildCompletion(2).wordBankHtml + buildCompletion(2).sentencesHtml}</div></div>
+            <div id="comp4Pane" class="section-pane"><div id="completionArea-3">${buildCompletion(3).wordBankHtml + buildCompletion(3).sentencesHtml}</div></div>
+        `;
+        attachMCQEvents();
+        attachClozeEvents();
+        initDragDropMatching();
+        for(let i=0;i<4;i++) initCompletionDrag(i);
+        showPane(currentTab);
+    }
+
+    function showPane(tabId) {
+        document.querySelectorAll('.section-pane').forEach(pane => pane.classList.remove('active-pane'));
+        document.getElementById(`${tabId}Pane`).classList.add('active-pane');
+        document.querySelectorAll('.tab-icon').forEach(icon => {
+            if(icon.dataset.tab === tabId) icon.classList.add('active');
+            else icon.classList.remove('active');
+        });
+        currentTab = tabId;
+    }
+
+    document.querySelectorAll('.tab-icon').forEach(icon => {
+        icon.addEventListener('click', () => {
+            showPane(icon.dataset.tab);
+        });
+    });
+    renderAll();
+</script>
+</body>
+</html>
